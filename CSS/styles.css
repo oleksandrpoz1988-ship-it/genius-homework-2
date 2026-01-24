@@ -1,3 +1,53 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+    margin-top: 0;
+}
+
+ul,
+ol {
+    margin: 0;
+    padding-left: 0;
+    list-style-type: none;
+}
+
+a {
+    text-decoration: none;
+}
+
+address {
+    font-style: normal;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
 @font-face {
     font-family: 'Play';
     src: url('../Fonts/Play-Bold.ttf') format('truetype');
@@ -88,7 +138,7 @@ body {
     fill: var(--color-primary);
 }
 .hero-section {
-    padding: 270px 0 120px;
+    padding: 270px 0 126px;
     background-image: url(../Images/hero-bg.jpg);
     background-repeat: no-repeat;
     background-position: center right;
@@ -133,6 +183,7 @@ body {
     align-items: center;
     gap: 40px;
     padding: 100px 0;
+    padding-bottom: 176px;
 }
 .hero-caption {
     font-size: 12px;
@@ -260,7 +311,7 @@ body {
     font-family: 'Roboto', sans-serif;
     font-size: 18px;
     line-height: 1.3;
-    color: #000000;
+    color: rgb(0, 0, 0);
     margin: 0;
 }
 .adv-icon-box {
@@ -286,46 +337,76 @@ body {
     background-size: 100% auto;
     z-index: 0;
 }
+
+.procedures-list {
+    display: flex;
+    gap: 16px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-shrink: 1
+}
+
 .procedure-card {
     position: relative;
-    overflow: hidden;
-    height: 456px;
     width: 344px;
-    border-radius: 120px 0 120px 0;
+    height: 456px;
+    border-radius: 4px 120px 4px 120px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background-color: var(--color-primary-dark);
 }
 
 .procedure-image {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
+    min-height: 100%;
     object-fit: cover;
+    z-index: 0;
+}
+
+.procedure-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    /* Робимо градієнт дуже м'яким: зверху повністю прозорий, 
+       знизу плавно переходить у колір */
+    background: linear-gradient(180deg,
+            rgba(1, 28, 68, 0) 0%,
+            /* Повністю прозоро зверху */
+            rgba(1, 28, 68, 0.2) 50%,
+            /* Ледь помітна тінь посередині */
+            rgba(1, 28, 68, 0.8) 100%
+            /* Глибока тінь тільки в самому низу під текстом */
+        );
+    z-index: 1;
 }
 
 .procedure-text {
     position: absolute;
     bottom: 32px;
-    left: 32px;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0 20px;
     color: #ffffff;
-    font-size: 24px;
+    font-family: 'roboto', sans-serif;
     font-weight: 400;
+    font-size: 24px;
+    text-align: center;
+    z-index: 2;
 }
-
 .procedures-container {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 32px;
-    flex-wrap: wrap;
+    margin-bottom: 32px
 }
 
-.procedures-list {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 16px;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    flex-shrink: 0;
-}
 
 .procedures-title {
     text-align: center;
@@ -333,6 +414,7 @@ body {
     font-size: 64px;
     font-family: 'Play', sans-serif;
 }
+
 .pagination {
     display: flex;
     justify-content: center;
@@ -349,9 +431,8 @@ body {
 .pagination-dot.active {
     background-color: var(--color-primary);
 }
-.procedure-text {
-    display: none;
-}
+
+
 .slider-button {
     display: flex;
     align-items: center;
@@ -387,14 +468,12 @@ body {
     margin: 48px auto 0;
     align-items: flex-start;
 }
-.procedure-card {
-    border-radius: 0px 120px 0px 120px;
-    overflow: hidden;
-    display: block;
-    width: 100%;
+.procedures-section {
+    padding: 96px 0;
 }
+
 .contact-section {
-    padding-bottom: 200px;
+    padding-bottom: 96px;
 }
 .procedure-image {
     width: 100%;
